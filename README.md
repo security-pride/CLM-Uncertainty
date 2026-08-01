@@ -1,7 +1,23 @@
 # CLM-Uncertainty
 
 ## Overview:
-This code repository  is associated with our paper titled **Harnessing Uncertainty in Code Language Models: Lessons from Vulnerability Detection.** 
+This repository contains the official implementation and experimental artifacts for our ASE 2026 paper:
+
+**"Harnessing Uncertainty in Code Language Models: Lessons from Vulnerability Detection"**
+
+Code Language Models (CLMs) have demonstrated promising performance in vulnerability detection; however, determining when their predictions can be trusted remains a critical challenge. This paper presents a systematic empirical study of uncertainty estimation in CLM-based vulnerability detection, investigating the effectiveness of different uncertainty estimation and enhancement techniques across diverse models and real-world vulnerability detection scenarios.
+
+Specifically, we evaluate four calibration methods and two uncertainty-driven enhancement frameworks across eight Code Language Models ranging from 2B to 16B parameters, using 1,050 real-world projects under both in-distribution and out-of-distribution settings.
+
+Our study provides several key findings:
+
+- **Model-scale dependency of uncertainty estimation:** Temperature Scaling and Ensemble methods provide consistent calibration improvements, while Monte Carlo Dropout and Bayesian Low-Rank Adaptation by Backpropagation are mainly effective for medium-scale models (approximately 6B--7B parameters).
+
+- **Importance of label-conditional uncertainty modeling:** Uncertainty-based prediction correction is effective only when considering label-specific uncertainty patterns, achieving up to 12% Macro-F1 improvement on out-of-distribution data.
+
+- **Limitations of uncertainty-guided curriculum learning:** Ordering training samples based on uncertainty does not necessarily align with the learned decision boundary, resulting in training instability or limited improvements over standard fine-tuning.
+
+The results reveal important limitations of directly transferring uncertainty estimation techniques from traditional discriminative models to generative Code Language Models and provide practical guidelines for building more reliable uncertainty-aware vulnerability detection systems.
 
 ## Dependencies:
 We develop the codes on Windows operation system, and run the codes on Ubuntu 22.04. The runtime environment for the code is the same as that of [BLoB](https://github.com/Wang-ML-Lab/bayesian-peft). 
